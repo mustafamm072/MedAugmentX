@@ -22,6 +22,9 @@ MedAugmentX is intended for research and training-data augmentation workflows.
 It is not a diagnostic device, clinical decision-support system, or substitute
 for local clinical, regulatory, security, and dataset validation.
 
+[Watch the 55-second Policy Studio demo](#policy-studio) to see how to catch
+segmentation label loss before training.
+
 ---
 
 For normalization, patient coordinates, worker seeding, exact replay and changed
@@ -368,6 +371,13 @@ objects with `path`, `name`, `params`, and `depth`.
 ---
 
 ## Policy Studio
+
+[Download the 55-second MRI demo (MP4)](https://raw.githubusercontent.com/mustafamm072/MedAugmentX/main/docs/assets/demos/MedAugmentX-Policy-Studio-Demo.mp4) · [Download the example policy (JSON)](https://raw.githubusercontent.com/mustafamm072/MedAugmentX/main/docs/assets/demos/mri-crop-demo-policy.json)
+
+The demo uses the built-in MRI phantom to show how cropping can remove a
+segmentation label. Preview a draw, stress-test the crop on 100 draws, widen
+the crop, and export the adjusted policy. To try the example, launch
+`medaugmentx studio --phantom mri` and import the JSON policy.
 
 Design, preview, and stress-test a policy on your own scans in a local web app,
 then export exactly what your training code loads. It ships with the package,
