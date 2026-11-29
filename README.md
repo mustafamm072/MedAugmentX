@@ -1,6 +1,6 @@
 # MedAugmentX
 
-**Clinically-aware medical image augmentation for AI training.**
+**Reproducible medical image augmentation for AI training.**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20191189.svg)](https://doi.org/10.5281/zenodo.20191189)
 [![Docs](https://img.shields.io/badge/docs-medaugmentx-087e8b.svg)](https://mustafamm072.github.io/MedAugmentX/)
