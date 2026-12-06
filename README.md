@@ -1,6 +1,6 @@
 # MedAugmentX
 
-**Reproducible medical image augmentation for AI training.**
+**Design, inspect, and reproduce medical image augmentation policies for AI training.**
 
 [![PyPI](https://img.shields.io/pypi/v/medaugmentx)](https://pypi.org/project/medaugmentx/)
 [![Docs](https://img.shields.io/badge/docs-medaugmentx-087e8b.svg)](https://mustafamm072.github.io/MedAugmentX/)
@@ -8,21 +8,47 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/mustafamm072/MedAugmentX/blob/main/LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20191189.svg)](https://doi.org/10.5281/zenodo.20191189)
 
-MedAugmentX helps medical imaging researchers and developers augment 2D images
-and 3D volumes for segmentation and other training tasks. Spatial transforms
-apply the same sampled geometry to images and masks and use nearest-neighbor
-interpolation for label maps. Resampling can use voxel spacing in millimeters.
+MedAugmentX helps medical imaging researchers and developers design and
+stress-test augmentation policies for MRI, CT, X-ray, and digital breast
+tomosynthesis. Inspect how a policy affects 2D images, 3D volumes, and
+annotations before using it in training. Use it alongside existing PyTorch,
+MONAI, or TorchIO workflows rather than replacing your training framework.
 
-## Install
+Spatial transforms apply the same sampled geometry to images and masks and use
+nearest-neighbor interpolation for label maps. Resampling can use voxel spacing
+in millimeters.
+
+## Try Policy Studio
+
+Install and launch the local browser-based Studio with a built-in synthetic
+MRI phantom. No patient data or optional framework dependencies are needed.
 
 ```bash
-pip install medaugmentx
+python -m pip install medaugmentx
+medaugmentx studio --phantom mri
 ```
+
+Open the local address printed in your terminal if the browser does not open.
+Press Ctrl+C in the terminal to stop Studio. Enable **Demo labels & targets**
+in the Data tab to explore annotations. Preview image and mask overlays,
+stress-test randomized draws, and export a reusable policy for training.
+
+![Policy Studio showing synthetic MRI input and augmented slices side by side, with segmentation overlays and transform settings.](https://raw.githubusercontent.com/mustafamm072/MedAugmentX/main/docs/assets/articles/studio-preview.png)
+
+**55-second MRI demo:** a tight crop drops a segmentation label in 15 of 100
+draws. Widening the crop preserves both labels in all 100 tested draws on this
+synthetic phantom. This demonstrates structural validation, not clinical
+realism or improved model accuracy.
+
+- [Watch or download the demo (MP4)](https://raw.githubusercontent.com/mustafamm072/MedAugmentX/main/docs/assets/demos/MedAugmentX-Policy-Studio-Demo.mp4)
+- [Download the adjusted policy (JSON)](https://raw.githubusercontent.com/mustafamm072/MedAugmentX/main/docs/assets/demos/mri-crop-demo-policy.json) and open it with **Import** in Studio
+- [Read the Policy Studio guide](https://mustafamm072.github.io/MedAugmentX/docs/STUDIO.html) for loading your own scans, replaying draws, and exporting policies
+
+## Install options
 
 The core package needs only NumPy and SciPy. For DICOM and NIfTI, install
 `medaugmentx[io]`. Install the `torch`, `monai`, or `torchio` extra for
-the corresponding framework.
-Policy Studio ships with the core package.
+the corresponding framework. Policy Studio ships with the core package.
 
 ## Quick start
 
@@ -55,25 +81,6 @@ Spacing is in millimeters in array order `(z, y, x)`. Fresh, equivalent
 pipelines with the same integer seed reproduce the same draw sequence in the
 same software environment. Save the policy as JSON or YAML to reuse its
 configuration. See the [reproducibility guide](https://mustafamm072.github.io/MedAugmentX/docs/RESEARCH_GUIDE.html).
-
-## Policy Studio
-
-Preview augmentations with mask overlays, stress-test a policy across many
-draws, and export it for training. Studio runs locally by default. Start with
-the built-in MRI phantom.
-
-```bash
-medaugmentx studio --phantom mri
-```
-
-In the 55-second demo, a tight crop drops a segmentation label in 15 of 100
-draws. Widening the crop preserves both labels in all 100 draws on this phantom.
-
-- [Download the demo video (MP4)](https://raw.githubusercontent.com/mustafamm072/MedAugmentX/main/docs/assets/demos/MedAugmentX-Policy-Studio-Demo.mp4)
-- [Download the adjusted policy (JSON)](https://raw.githubusercontent.com/mustafamm072/MedAugmentX/main/docs/assets/demos/mri-crop-demo-policy.json) and open it with **Import** in Studio
-- [Read the Policy Studio guide](https://mustafamm072.github.io/MedAugmentX/docs/STUDIO.html)
-
-![Policy Studio showing synthetic MRI input and augmented slices side by side, with segmentation overlays and transform settings.](https://raw.githubusercontent.com/mustafamm072/MedAugmentX/main/docs/assets/articles/studio-preview.png)
 
 ## See the transforms
 

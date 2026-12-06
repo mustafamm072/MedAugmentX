@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "medaugmentx"
 dynamic = ["version"]
-description = "Clinically-aware medical image augmentation for AI training (MRI, CT, X-Ray, Tomosynthesis)."
+description = "Design, inspect, and reproduce medical image augmentation policies for AI training (MRI, CT, X-ray, DBT)."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"

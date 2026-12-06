@@ -1,11 +1,39 @@
-# Version 1.0.0 release readiness
+# Release readiness and evidence
 
-This is the local release candidate prepared from review-fix commit `002e3be`.
 Version 1 establishes the documented CPU augmentation API; it does not certify
 clinical realism, model benefit, universal scanner support or GPU performance.
 See [migration](MIGRATION_V1.md) before upgrading a pre-1.0 policy.
 
-## Review resolution
+## Version 1.1.0 (published November 26, 2026)
+
+The [v1.1.0 release](https://github.com/mustafamm072/MedAugmentX/releases/tag/v1.1.0)
+points to commit `66ce51cd7b835b1bab5a79d1dfcf6fd3c531029e`. The following
+evidence is specific to that release commit, not to subsequent changes on
+main.
+
+| Verification | Recorded outcome |
+| --- | --- |
+| [CI matrix](https://github.com/mustafamm072/MedAugmentX/actions/runs/45893663432) | All 13 jobs succeeded: Python 3.9–3.14 on Linux, Python 3.12 on macOS and Windows, minimum dependencies, current/minimum framework adapters, quality and package checks. |
+| [Package job](https://github.com/mustafamm072/MedAugmentX/actions/runs/45893663432/job/140162165227) | Build and Twine checks, installed-wheel tests, strict offline Sphinx build, example scripts, notebooks and benchmark smoke checks passed. |
+| [Release workflow](https://github.com/mustafamm072/MedAugmentX/actions/runs/45895420407) | Both build and publish jobs succeeded. The build requires successful CI for the tagged commit and verifies that the package version matches the tag. |
+| [Documentation workflow](https://github.com/mustafamm072/MedAugmentX/actions/runs/45893663440) | Succeeded for the same commit. |
+
+Install the published version with `python -m pip install medaugmentx==1.1.0`.
+Read the release notes for changes to seeded outputs and other compatibility
+details. The [Policy Studio guide](STUDIO.md) describes local preview and
+stress testing; its synthetic examples are not patient-cohort evidence.
+
+The CI conclusions above establish engineering verification within the
+configured test scope. They do not establish improved segmentation accuracy,
+clinical realism, external-site generalization or complete scanner coverage.
+Test counts from the older candidate below are historical, not v1.1.0 counts.
+
+## Version 1.0.0 historical release-candidate evidence
+
+The following record describes the local candidate prepared from review-fix
+commit `002e3be`. It is retained for provenance.
+
+### Review resolution
 
 | October review area | Implemented change and evidence |
 | --- | --- |
@@ -30,11 +58,11 @@ The final review regression is fixed: constant image padding no longer causes
 boundary-target inversion oscillation, and conservative boxes bypass corner
 inversion. Five focused regression cases failed before the fix and now pass.
 
-## Measured evidence
+### Measured evidence
 
 Local checks passed on Python 3.12.13/macOS arm64. The Windows NIfTI failure
 was reproduced as an ownership regression and fixed by returning owned arrays.
-The final GitHub matrix must pass before tagging or publication:
+At candidate preparation, the final GitHub matrix was still required before tagging or publication:
 
 - **721 tests passed**, one optional-framework module skipped in the core env;
   **87.08% combined line/branch coverage** (85% gate).
@@ -53,8 +81,9 @@ The final GitHub matrix must pass before tagging or publication:
 
 Machine-readable counts, environments and scope are recorded in
 `resources/validation/release-checks.json` in the source distribution.
-The configured GitHub OS/Python matrix must run on the pushed commit; local
-macOS checks do not establish remote Linux/Windows results.
+At candidate preparation, the configured GitHub OS/Python matrix still had to
+run on the pushed commit; local macOS checks did not establish remote
+Linux/Windows results.
 
 The [benchmark/evaluation guide](../benchmarks/README.md) describes exact
 measurement scope. Raw JSON runs are in `resources/validation/` in the source
@@ -62,7 +91,10 @@ distribution. The controlled synthetic comparison showed that the tested
 appearance augmentation reduced Dice. Keep this negative result when deciding
 what to evaluate on a real dataset; the presets are not proven recommendations.
 
-## Publication steps and remaining external evidence
+### Historical publication checklist
+
+These were the publication steps for the 1.0.0 candidate, not outstanding
+steps for the published 1.1.0 release.
 
 1. Push this candidate and require the complete GitHub CI matrix to pass.
 2. Review the migration guide and final diff; freeze the public API for v1.
@@ -75,9 +107,10 @@ what to evaluate on a real dataset; the presets are not proven recommendations.
    refer to the release before citing it. The existing DOI is not asserted to
    identify this new release.
 
-No release/tag/PyPI publication is performed by preparing these files. There
-are no patient cohorts, external-site results, vendor scanner files or calibrated
-acquisition simulations in the local evidence. Those require controlled data
+### Remaining external evidence
+
+The historical local evidence contains no patient cohorts, external-site
+results, vendor scanner files or calibrated acquisition simulations. Those require controlled data
 and domain review before stronger task-specific claims. GPU support remains
 future work. Unsupported DICOM formats fail explicitly rather than being
 advertised as supported.

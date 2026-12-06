@@ -1,31 +1,29 @@
 MedAugmentX
 ===========
 
-Clinically-aware augmentation for medical image AI training, on NumPy and SciPy
-alone. Every transform operates on a :class:`~medaugmentx.MedVolume` — an image
-plus its mask, voxel spacing, metadata, and optional keypoints and boxes — and
-returns a new one, so annotations stay consistent with the pixels.
+Design, inspect, and reproduce medical image augmentation policies for AI
+training. MedAugmentX supports MRI, CT, X-ray, and digital breast tomosynthesis
+with NumPy and SciPy alone. Inspect policies before training and use them
+alongside PyTorch, MONAI, or TorchIO.
+
+Try Policy Studio
+-----------------
 
 .. code-block:: bash
 
-   pip install medaugmentx
+   python -m pip install medaugmentx
+   medaugmentx studio --phantom mri
 
-.. code-block:: python
+Explore the built-in synthetic MRI phantom locally, without patient data or
+optional framework dependencies. Preview overlays, stress-test draws, and
+export a reusable policy. See the :doc:`Policy Studio guide <../STUDIO>` and
+the :doc:`project overview and runnable Python quick start <../../README>`.
 
-   from medaugmentx import Compose, MedVolume
-   from medaugmentx.transforms import BiasField, RandomAffine, RicianNoise
-
-   pipeline = Compose([
-       RandomAffine(rotation=10, scale=(0.95, 1.05)),
-       BiasField(alpha=0.3),
-       RicianNoise(std=0.02, p=0.5),
-   ], seed=0)
-
-   augmented = pipeline(MedVolume(image, mask=mask, spacing=(1.0, 0.9, 0.9)))
-
-Fresh equivalent pipelines with the same integer seed reproduce the draw
-sequence in the same software environment. JSON or YAML stores configuration,
-not an in-progress random-state checkpoint.
+Every transform operates on a :class:`~medaugmentx.MedVolume` — an image
+plus its mask, voxel spacing, metadata, and optional keypoints and boxes —
+and returns a new one. Fresh equivalent pipelines with the same integer seed
+reproduce the draw sequence in the same software environment. JSON or YAML
+stores configuration, not an in-progress random-state checkpoint.
 
 Where to start
 --------------
@@ -85,9 +83,11 @@ support are optional extras that are imported only when used.
 derive an independent stream per child rather than sharing one. Pipelines
 serialise to JSON or YAML and reload identically.
 
-**Validated output.** :class:`~medaugmentx.VolumeValidator` and
-:class:`~medaugmentx.Guard` check that an augmented volume is still plausible —
-finite, non-collapsed, labels intact — and can raise, warn, revert, or retry.
+**Structural validation.** :class:`~medaugmentx.VolumeValidator` and
+:class:`~medaugmentx.Guard` check configured properties such as finite values,
+non-collapsed volumes and label preservation, and can raise, warn, revert,
+or retry. These checks do not establish clinical validity or model benefit.
+See :doc:`release evidence <../RELEASE_READINESS>`.
 
 .. toctree::
    :caption: Getting started
