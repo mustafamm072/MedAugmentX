@@ -38,7 +38,7 @@ root_doc = "docs/sphinx/index"
 include_patterns = [
     "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md",
     "docs/*.md", "docs/sphinx/**.rst", "examples/README.md", "benchmarks/README.md",
-    "notebooks/README.md",
+    "notebooks/README.md", "docs/field-notes/*.md",
 ]
 
 # -- Markdown ---------------------------------------------------------------
