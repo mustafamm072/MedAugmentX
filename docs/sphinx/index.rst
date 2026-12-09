@@ -115,6 +115,7 @@ See :doc:`release evidence <../RELEASE_READINESS>`.
    Policy Studio <../STUDIO>
    Version 1 migration <../MIGRATION_V1>
    Research & reproducibility <../RESEARCH_GUIDE>
+   Paired augmentation experiment <../field-notes/affine-segmentation-comparison>
    Commercial adoption <../COMMERCIAL_ADOPTION>
    Benchmarks <../../benchmarks/README>
 
