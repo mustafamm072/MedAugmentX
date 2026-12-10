@@ -38,3 +38,20 @@ jobs:
           with contextlib.redirect_stdout(actual):
               exec(compile(code, 'grid-origin-label.md', 'exec'))
           assert actual.getvalue() == expected
+      - name: Verify the published article title and output
+        shell: python
+        run: |
+          import html
+          import re
+          from urllib.request import urlopen
+          url = "https://mustafamm072.github.io/MedAugmentX/docs/field-notes/grid-origin-label.html"
+          with urlopen(url, timeout=30) as response:
+              assert response.status == 200
+              page = response.read().decode()
+              print(response.geturl(), response.status)
+          title = html.unescape(re.search(r"<title>(.*?)</title>", page, re.S)[1])
+          print(title)
+          assert "Same spacing, different origin: where did label 7 go?" in title
+          visible = html.unescape(re.sub("<[^>]+>", "", page))
+          assert "offset=0 mm | label 7 voxels=0" in visible
+          assert "offset=1 mm | label 7 voxels=1" in visible
