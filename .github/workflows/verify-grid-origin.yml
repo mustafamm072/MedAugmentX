@@ -1,0 +1,40 @@
+name: Verify grid origin field note
+on:
+  push:
+    branches: [verify/grid-origin-label]
+permissions:
+  contents: read
+jobs:
+  sphinx:
+    runs-on: ubuntu-24.04
+    env:
+      MEDAUGMENTX_DOCS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: debb90598e0dea6e915c333de82f62635820fbcf
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[docs]'
+      - run: python -m sphinx -W --keep-going -b html -c docs/sphinx . /tmp/medaugmentx-docs
+      - name: Verify the article, navigation and example
+        shell: python
+        run: |
+          import contextlib
+          import io
+          import re
+          from pathlib import Path
+          root = Path('/tmp/medaugmentx-docs')
+          page = 'docs/field-notes/grid-origin-label.html'
+          assert 'where did label 7 go?' in (root / page).read_text()
+          for index in ('examples/README.html', 'docs/sphinx/index.html'):
+              assert 'field-notes/grid-origin-label.html' in (root / index).read_text()
+          note = Path('docs/field-notes/grid-origin-label.md').read_text()
+          code = re.search(r'```python\n(.*?)```', note, re.S)[1]
+          expected = re.search(r'```text\n(.*?)```', note, re.S)[1]
+          actual = io.StringIO()
+          with contextlib.redirect_stdout(actual):
+              exec(compile(code, 'grid-origin-label.md', 'exec'))
+          assert actual.getvalue() == expected
