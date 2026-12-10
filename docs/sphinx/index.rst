@@ -116,6 +116,7 @@ See :doc:`release evidence <../RELEASE_READINESS>`.
    Version 1 migration <../MIGRATION_V1>
    Research & reproducibility <../RESEARCH_GUIDE>
    Paired augmentation experiment <../field-notes/affine-segmentation-comparison>
+   Grid origin and label survival <../field-notes/grid-origin-label>
    Commercial adoption <../COMMERCIAL_ADOPTION>
    Benchmarks <../../benchmarks/README>
 

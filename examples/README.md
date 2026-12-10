@@ -24,6 +24,10 @@ PYTHONPATH=. python examples/<name>.py
 If the optional I/O backends are not installed, the loader scripts fail
 fast with a clear `ImportError` telling you which extra to install.
 
+## Grid origin and label survival
+
+[Run the two-grid comparison](../docs/field-notes/grid-origin-label.md) to see how a 1 mm shift changes which mask voxels survive downsampling.
+
 ## Reproducible experiment record
 
 Run `python examples/reproducible_experiment.py` to replay a saved MRI policy
